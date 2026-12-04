@@ -3,7 +3,9 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import StateDisplay from '../components/StateDisplay'
 import PetAvatar from '../components/PetAvatar'
+import HealthReportDownload from '../components/HealthReportDownload'
 import PetPhotoUpload from '../components/PetPhotoUpload'
+import PetHealthSummary from '../components/PetHealthSummary'
 
 import { API_BASE } from '../api/config'
 
@@ -460,7 +462,8 @@ function Pets() {
       {/* PET DETAILS */}
       {selectedPet && (
         <div className="add-pet-form">
-          <h2>Pet Details</h2>
+          <h2>Pet Details · {selectedPet.name}</h2>
+          <PetHealthSummary key={selectedPet.id} petId={selectedPet.id} />
 
           <div className="pet-detail-content">
             <div className="pet-detail-avatar">
@@ -473,6 +476,7 @@ function Pets() {
             <h3 className="pet-detail-name">
               {selectedPet.name}
             </h3>
+            <HealthReportDownload key={selectedPet.id} petId={selectedPet.id} />
 
             <div className="pet-detail-row">
               <span className="pet-detail-label">Species</span>
